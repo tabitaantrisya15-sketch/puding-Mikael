@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Puding Mikael - Lembut, Kenyal & Bikin Happy!</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka (bulat ceria untuk judul) & Nunito (bersih & nyaman dibaca) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Fredoka', 'sans-serif'],
+                        body: ['Nunito', 'sans-serif'],
+                    },
+                    colors: {
+                        pinky: {
+                            50: '#FFF5F8',
+                            100: '#FFE4EE',
+                            200: '#FFC6DC',
+                            300: '#FF99C2',
+                            400: '#FF66A3',
+                            500: '#F43F85',
+                            600: '#DB276D',
+                        },
+                        cream: '#FFFDF9',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Kustomisasi Animasi & Gaya Puding Playful */
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #FFF5F8;
+            color: #4A2535;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .font-fredoka {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Animasi Puding Memantul (Jiggle / Wobble) */
+        @keyframes puddingJiggle {
+            0%, 100% { transform: scale(1, 1) rotate(0deg); }
+            20% { transform: scale(1.12, 0.88) rotate(-3deg); }
+            40% { transform: scale(0.90, 1.10) rotate(3deg); }
+            60% { transform: scale(1.06, 0.94) rotate(-2deg); }
+            80% { transform: scale(0.97, 1.03) rotate(1deg); }
+        }
+
+        .pudding-interactive {
+            cursor: pointer;
+            transform-origin: bottom center;
+            transition: transform 0.2s ease;
+        }
+
+        .pudding-interactive:hover,
+        .pudding-jiggle-active {
+            animation: puddingJiggle 0.75s ease-in-out;
+        }
+
+        /* Animasi Melayang Halus */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .animate-float {
+            animation: floatSlow 3.5s ease-in-out infinite;
+        }
+
+        .animate-float-delayed {
+            animation: floatSlow 4.2s ease-in-out 1s infinite;
+        }
+
+        /* Pola Polkadot Latar Belakang Lembut */
+        .bg-polkadot {
+            background-image: radial-gradient(#FFC6DC 2px, transparent 2px);
+            background-size: 28px 28px;
+        }
+
+        /* Efek Tombol 3D Manis */
+        .btn-candy {
+            box-shadow: 0 5px 0 #DB276D;
+            transition: all 0.15s ease;
+        }
+        .btn-candy:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 #DB276D;
+        }
+        .btn-candy:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #DB276D;
+        }
+
+        /* Toast Notification */
+        #toast-container {
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+        }
+    </style>
+</head>
+<body class="selection:bg-pinky-300 selection:text-white">
+
+    <!-- ==================== 1. NAVBAR STICKY RESPONSIF ==================== -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b-2 border-pinky-100 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 sm:h-20">
+                <!-- Logo Brand -->
+                <a href="#beranda" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 bg-pinky-400 rounded-2xl flex items-center justify-center shadow-md group-hover:rotate-12 transition-transform">
+                        <!-- Mini Icon Puding SVG -->
+                        <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none">
+                            <path d="M16 46C14 34 18 22 24 20H40C46 22 50 34 48 46H16Z" fill="#FFF5F8"/>
+                            <path d="M22 20C22 17 26 15 32 15C38 15 42 17 42 20C42 24 38 25 35 23C32 26 28 26 26 23C23 25 22 23 22 20Z" fill="#FF66A3"/>
+                            <circle cx="32" cy="12" r="4" fill="#F43F85"/>
+                            <ellipse cx="32" cy="47" rx="22" ry="4" fill="#FFE4EE"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-fredoka text-xl sm:text-2xl font-bold text-pinky-500 tracking-tight">Puding <span class="text-amber-900">Mikael</span></span>
+                    </div>
+                </a>
+
+                <!-- Navigasi Desktop -->
+                <nav class="hidden md:flex items-center gap-7 font-bold text-sm lg:text-base text-pink-950/80">
+                    <a href="#beranda" class="hover:text-pinky-500 transition-colors">Beranda</a>
+                    <a href="#varian" class="hover:text-pinky-500 transition-colors">Varian Rasa</a>
+                    <a href="#kenapa" class="hover:text-pinky-500 transition-colors">Kenapa Mikael?</a>
+                    <a href="#testimoni" class="hover:text-pinky-500 transition-colors">Kata Mereka</a>
+                    <a href="#faq" class="hover:text-pinky-500 transition-colors">FAQ</a>
+                </nav>
+
+                <!-- Tombol CTA & Keranjang Cepat Desktop + Hamburger HP -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <a href="#pesan" class="btn-candy bg-pinky-500 hover:bg-pinky-400 text-white font-fredoka font-semibold text-sm sm:text-base px-4 sm:px-5 py-2 sm:py-2.5 rounded-full flex items-center gap-2">
+                        <span>Pesan Sekarang</span>
+                        <span id="nav-cart-badge" class="bg-white text-pinky-600 text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+                    </a>
+
+                    <!-- Tombol Menu Mobile -->
+                    <button id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-2xl bg-pinky-100 text-pinky-600 hover:bg-pinky-200 transition">
+                        <svg id="icon-hamburger" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                        <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dropdown Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-pinky-100 px-4 pt-3 pb-5 space-y-2 shadow-lg">
+            <a href="#beranda" class="mobile-link block px-4 py-2.5 rounded-xl font-bold text-pink-950 hover:bg-pinky-50 hover:text-pinky-500">🏠 Beranda</a>
+            <a href="#varian" class="mobile-link block px-4 py-2.5 rounded-xl font-bold text-pink-950 hover:bg-pinky-50 hover:text-pinky-500">🍮 Varian Rasa</a>
+            <a href="#kenapa" class="mobile-link block px-4 py-2.5 rounded-xl font-bold text-pink-950 hover:bg-pinky-50 hover:text-pinky-500">✨ Kenapa Puding Mikael?</a>
+            <a href="#testimoni" class="mobile-link block px-4 py-2.5 rounded-xl font-bold text-pink-950 hover:bg-pinky-50 hover:text-pinky-500">💬 Kata Mereka</a>
+            <a href="#faq" class="mobile-link block px-4 py-2.5 rounded-xl font-bold text-pink-950 hover:bg-pinky-50 hover:text-pinky-500">❓ Tanya Jawab (FAQ)</a>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO SECTION CERIA ==================== -->
+    <section id="beranda" class="relative pt-8 pb-16 sm:pt-14 sm:pb-24 bg-polkadot overflow-hidden">
+        <!-- Dekorasi Lingkaran Pastel -->
+        <div class="absolute -top-20 -left-20 w-72 h-72 bg-pinky-200/50 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute top-32 -right-24 w-80 h-80 bg-amber-200/40 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+                
+                <!-- Kolom Kiri: Teks & Ajakan -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-5 sm:space-y-6">
+                    <div class="inline-flex items-center gap-2 bg-white border-2 border-pinky-200 px-4 py-1.5 rounded-full shadow-sm">
+                        <span class="text-base">🍓</span>
+                        <span class="text-xs sm:text-sm font-extrabold text-pinky-600 uppercase tracking-wide">Camilan Favorit Anak & Remaja</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-pink-950 leading-tight">
+                        Lembut, Kenyal, & <br class="hidden sm:inline">
+                        <span class="text-pinky-500 underline decoration-wavy decoration-pinky-300 underline-offset-8">Bikin Mood Naik</span> <br class="sm:hidden">Setiap Suapan!
+                    </h1>
+
+                    <p class="text-base sm:text-lg lg:text-xl text-pink-950/80 font-semibold max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Cobain manisnya <strong>Puding Mikael</strong> dengan 4 rasa kekinian: <span class="text-amber-800 font-bold">Coklat</span>, <span class="text-pinky-500 font-bold">Stroberi</span>, <span class="text-emerald-600 font-bold">Matcha</span>, dan <span class="text-amber-500 font-bold">Vanila</span>. Pas banget buat teman belajar, main bareng bestie, atau bekal sekolah!
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#pesan" class="w-full sm:w-auto btn-candy bg-pinky-500 hover:bg-pinky-400 text-white font-fredoka text-lg px-8 py-4 rounded-full text-center">
+                            🛒 Mix & Match Sekarang
+                        </a>
+                        <a href="#varian" class="w-full sm:w-auto bg-white hover:bg-pinky-50 text-pinky-600 border-2 border-pinky-300 font-fredoka text-lg px-7 py-3.5 rounded-full text-center transition">
+                            Lihat 4 Varian Rasa 👇
+                        </a>
+                    </div>
+
+                    <!-- Mini Info Trust -->
+                    <div class="pt-3 flex flex-wrap items-center justify-center lg:justify-start gap-4 sm:gap-6 text-xs sm:text-sm font-bold text-pink-900/75">
+                        <span class="flex items-center gap-1.5 bg-white/80 px-3 py-1.5 rounded-xl">🥛 100% Susu Segar</span>
+                        <span class="flex items-center gap-1.5 bg-white/80 px-3 py-1.5 rounded-xl">🌿 Tanpa Pengawet</span>
+                        <span class="flex items-center gap-1.5 bg-white/80 px-3 py-1.5 rounded-xl">❄️ Selalu Fresh Tiap Hari</span>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Ilustrasi SVG Puding Goyang Interaktif -->
+                <div class="lg:col-span-5 flex flex-col items-center justify-center">
+                    <div class="relative bg-white/90 border-4 border-pinky-200 rounded-[2.5rem] p-6 sm:p-8 shadow-xl max-w-sm w-full text-center">
+                        <!-- Badge Interaktif -->
+                        <span class="inline-block bg-amber-100 text-amber-800 text-xs font-extrabold px-3.5 py-1 rounded-full mb-2 animate-bounce">
+                            👆 Klik atau sentuh pudingnya!
+                        </span>
+
+                        <!-- SVG Karakter Puding Mikael Lucu -->
+                        <div id="hero-pudding" class="pudding-interactive mx-auto w-56 h-56 sm:w-64 sm:h-64 flex items-center justify-center select-none" title="Klik aku biar goyang!">
+                            <svg viewBox="0 0 240 240" class="w-full h-full drop-shadow-lg" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Piring Pink -->
+                                <ellipse cx="120" cy="202" rx="95" ry="18" fill="#FFC6DC"/>
+                                <ellipse cx="120" cy="198" rx="82" ry="13" fill="#FFF5F8"/>
+                                
+                                <!-- Badan Puding Stroberi Pink Lembut -->
+                                <path d="M52 192C44 140 58 84 82 74H158C182 84 196 140 188 192C160 202 80 202 52 192Z" fill="#FF99C2"/>
+                                <!-- Kilau Puding -->
+                                <path d="M72 105C68 130 66 155 68 175" stroke="#FFE4EE" stroke-width="7" stroke-linecap="round" opacity="0.7"/>
+
+                                <!-- Lelehan Krim / Fla Vanila di Atas -->
+                                <path d="M76 76C76 62 96 56 120 56C144 56 164 62 164 76C167 90 158 104 150 96C144 90 140 112 130 112C120 112 118 92 110 92C102 92 98 108 88 104C78 100 74 88 76 76Z" fill="#FFFDF9"/>
+
+                                <!-- Buah Ceri / Stroberi di Puncak -->
+                                <path d="M120 56C120 42 128 32 138 28" stroke="#10B981" stroke-width="5" stroke-linecap="round"/>
+                                <ellipse cx="137" cy="34" rx="9" ry="5" transform="rotate(-20 137 34)" fill="#34D399"/>
+                                <circle cx="118" cy="52" r="14" fill="#F43F85"/>
+                                <circle cx="113" cy="47" r="3.5" fill="#FFC6DC"/>
+
+                                <!-- Wajah Kawaii Puding -->
+                                <!-- Mata Kiri & Kanan -->
+                                <circle cx="98" cy="142" r="7.5" fill="#4A2535"/>
+                                <circle cx="95.5" cy="139.5" r="2.5" fill="#FFFFFF"/>
+                                <circle cx="142" cy="142" r="7.5" fill="#4A2535"/>
+                                <circle cx="139.5" cy="139.5" r="2.5" fill="#FFFFFF"/>
+
+                                <!-- Pipi Merona -->
+                                <ellipse cx="83" cy="152" rx="8" ry="4.5" fill="#F43F85" opacity="0.55"/>
+                                <ellipse cx="157" cy="152" rx="8" ry="4.5" fill="#F43F85" opacity="0.55"/>
+
+                                <!-- Mulut Senyum Imut -->
+                                <path d="M111 151C114 157 126 157 129 151" stroke="#4A2535" stroke-width="4.5" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+
+                        <p id="hero-pudding-speech" class="mt-2 font-fredoka text-pinky-600 text-base sm:text-lg font-semibold">
+                            "Boing~ Boing~ Aku siap nemenin harimu!"
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. SECTION VARIAN RASA (4 KARTU) ==================== -->
+    <section id="varian" class="py-16 sm:py-24 bg-white rounded-t-[2.5rem] sm:rounded-t-[4rem] shadow-inner">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Judul Section -->
+            <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16 space-y-3">
+                <span class="inline-block bg-pinky-100 text-pinky-600 font-extrabold text-xs sm:text-sm px-4 py-1.5 rounded-full uppercase tracking-wider">
+                    Pilih Favoritmu
+                </span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-pink-950">
+                    4 Varian Rasa <span class="text-pinky-500">Super Yummy!</span>
+                </h2>
+                <p class="text-pink-950/75 font-semibold text-sm sm:text-base">
+                    Setiap cup dibuat dari bahan pilihan dengan tekstur lembut yang langsung lumer di mulut. Kamu tim rasa apa nih?
+                </p>
+            </div>
+
+            <!-- Grid 4 Kartu Varian -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7">
+
+                <!-- 1. VARIAN COKLAT -->
+                <div class="group bg-amber-50/80 border-3 border-amber-200 hover:border-amber-400 rounded-3xl p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-2 hover:shadow-xl">
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="bg-amber-800 text-white text-xs font-extrabold px-3 py-1 rounded-full">🍫 Best Seller</span>
+                            <span class="font-fredoka font-bold text-amber-900 text-lg">Rp 8.000</span>
+                        </div>
+                        
+                        <!-- Ilustrasi SVG Puding Coklat -->
+                        <div class="pudding-interactive w-36 h-36 mx-auto my-2 flex items-center justify-center">
+                            <svg viewBox="0 0 160 160" class="w-full h-full drop-shadow">
+                                <ellipse cx="80" cy="136" rx="62" ry="11" fill="#FDE68A"/>
+                                <path d="M36 130C30 94 40 56 56 50H104C120 56 130 94 124 130C104 137 56 137 36 130Z" fill="#78350F"/>
+                                <path d="M52 52C52 42 66 38 80 38C94 38 108 42 108 52C110 62 103 70 98 65C93 61 91 75 84 75C77 75 76 62 70 62C64 62 61 72 55 69C49 66 49 58 52 52Z" fill="#451A03"/>
+                                <circle cx="80" cy="34" r="8" fill="#F59E0B"/>
+                                <!-- Mata & Senyum -->
+                                <circle cx="67" cy="96" r="4.5" fill="#FFFBEB"/>
+                                <circle cx="93" cy="96" r="4.5" fill="#FFFBEB"/>
+                                <path d="M74 103C76 107 84 107 86 103" stroke="#FFFBEB" stroke-width="3" stroke-linecap="round" fill="none"/>
+                            </svg>
+                        </div>
+
+                        <h3 class="text-2xl font-bold text-amber-950 text-center mt-2">Choco Lumer</h3>
+                        <p class="text-amber-900/80 text-sm font-semibold text-center mt-2 leading-relaxed">
+                            Puding coklat pekat yang nyoklat banget, manisnya pas, dan nggak bikin enek!
+                        </p>
+                    </div>
+
+                    <button onclick="addToCart('coklat')" class="mt-6 w-full bg-amber-800 hover:bg-amber-700 active:scale-95 text-white font-fredoka font-semibold py-3 rounded-2xl transition flex items-center justify-center gap-2 shadow-md">
+                        <span>+ Tambah Coklat</span>
+                    </button>
+                </div>
+
+                <!-- 2. VARIAN STROBERI -->
+                <div class="group bg-pinky-50 border-3 border-pinky-200 hover:border-pinky-400 rounded-3xl p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-2 hover:shadow-xl">
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="bg-pinky-500 text-white text-xs font-extrabold px-3 py-1 rounded-full">🍓 Favorit Cewek</span>
+                            <span class="font-fredoka font-bold text-pinky-600 text-lg">Rp 8.000</span>
+                        </div>
+                        
+                        <!-- Ilustrasi SVG Puding Stroberi -->
+                        <div class="pudding-interactive w-36 h-36 mx-auto my-2 flex items-center justify-center">
+                            <svg viewBox="0 0 160 160" class="w-full h-full drop-shadow">
+                                <ellipse cx="80" cy="136" rx="62" ry="11" fill="#FFC6DC"/>
+                                <path d="M36 130C30 94 40 56 56 50H104C120 56 130 94 124 130C104 137 56 137 36 130Z" fill="#FF85B3"/>
+                                <path d="M52 52C52 42 66 38 80 38C94 38 108 42 108 52C110 62 103 70 98 65C93 61 91 75 84 75C77 75 76 62 70 62C64 62 61 72 55 69C49 66 49 58 52 52Z" fill="#FFE4EE"/>
+                                <circle cx="80" cy="34" r="8" fill="#F43F85"/>
+                                <circle cx="67" cy="96" r="4.5" fill="#4A2535"/>
+                                <circle cx="93" cy="96" r="4.5" fill="#4A2535"/>
+                                <path d="M74 103C76 107 84 107 86 103" stroke="#4A2535" stroke-width="3" stroke-linecap="round" fill="none"/>
+                            </svg>
+                        </div>
+
+                        <h3 class="text-2xl font-bold text-pinky-600 text-center mt-2">Strawberry Berry</h3>
+                        <p class="text-pink-950/80 text-sm font-semibold text-center mt-2 leading-relaxed">
+                            Perpaduan segar asam-manis buah stroberi dengan aroma susu pink yang gemesin!
+                        </p>
+                    </div>
+
+                    <button onclick="addToCart('stroberi')" class="mt-6 w-full bg-pinky-500 hover:bg-pinky-400 active:scale-95 text-white font-fredoka font-semibold py-3 rounded-2xl transition flex items-center justify-center gap-2 shadow-md">
+                        <span>+ Tambah Stroberi</span>
+                    </button>
+                </div>
+
+                <!-- 3. VARIAN MATCHA -->
+                <div class="group bg-emerald-50/80 border-3 border-emerald-200 hover:border-emerald-400 rounded-3xl p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-2 hover:shadow-xl">
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="bg-emerald-600 text-white text-xs font-extrabold px-3 py-1 rounded-full">🍵 Estetik</span>
+                            <span class="font-fredoka font-bold text-emerald-700 text-lg">Rp 9.000</span>
+                        </div>
+                        
+                        <!-- Ilustrasi SVG Puding Matcha -->
+                        <div class="pudding-interactive w-36 h-36 mx-auto my-2 flex items-center justify-center">
+                            <svg viewBox="0 0 160 160" class="w-full h-full drop-shadow">
+                                <ellipse cx="80" cy="136" rx="62" ry="11" fill="#A7F3D0"/>
+                                <path d="M36 130C30 94 40 56 56 50H104C120 56 130 94 124 130C104 137 56 137 36 130Z" fill="#34D399"/>
+                                <path d="M52 52C52 42 66 38 80 38C94 38 108 42 108 52C110 62 103 70 98 65C93 61 91 75 84 75C77 75 76 62 70 62C64 62 61 72 55 69C49 66 49 58 52 52Z" fill="#ECFDF5"/>
+                                <circle cx="80" cy="34" r="8" fill="#059669"/>
+                                <circle cx="67" cy="96" r="4.5" fill="#064E3B"/>
+                                <circle cx="93" cy="96" r="4.5" fill="#064E3B"/>
+                                <path d="M74 103C76 107 84 107 86 103" stroke="#064E3B" stroke-width="3" stroke-linecap="round" fill="none"/>
+                            </svg>
+                        </div>
+
+                        <h3 class="text-2xl font-bold text-emerald-800 text-center mt-2">Matcha Latte</h3>
+                        <p class="text-emerald-950/80 text-sm font-semibold text-center mt-2 leading-relaxed">
+                            Wangi teh hijau Jepang yang lembut berpadu dengan susu creamy. Rasa anak kekinian!
+                        </p>
+                    </div>
+
+                    <button onclick="addToCart('matcha')" class="mt-6 w-full bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-fredoka font-semibold py-3 rounded-2xl transition flex items-center justify-center gap-2 shadow-md">
+                        <span>+ Tambah Matcha</span>
+                    </button>
+                </div>
+
+                <!-- 4. VARIAN VANILA -->
+                <div class="group bg-orange-50/70 border-3 border-orange-200 hover:border-orange-300 rounded-3xl p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-2 hover:shadow-xl">
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="bg-amber-400 text-amber-950 text-xs font-extrabold px-3 py-1 rounded-full">🍦 Lembut Pol</span>
+                            <span class="font-fredoka font-bold text-amber-600 text-lg">Rp 8.000</span>
+                        </div>
+                        
+                        <!-- Ilustrasi SVG Puding Vanila -->
+                        <div class="pudding-interactive w-36 h-36 mx-auto my-2 flex items-center justify-center">
+                            <svg viewBox="0 0 160 160" class="w-full h-full drop-shadow">
+                                <ellipse cx="80" cy="136" rx="62" ry="11" fill="#FDE68A"/>
+                                <path d="M36 130C30 94 40 56 56 50H104C120 56 130 94 124 130C104 137 56 137 36 130Z" fill="#FEF3C7"/>
+                                <path d="M52 52C52 42 66 38 80 38C94 38 108 42 108 52C110 62 103 70 98 65C93 61 91 75 84 75C77 75 76 62 70 62C64 62 61 72 55 69C49 66 49 58 52 52Z" fill="#FBBF24"/>
+                                <circle cx="80" cy="34" r="8" fill="#F43F85"/>
+                                <circle cx="67" cy="96" r="4.5" fill="#78350F"/>
+                                <circle cx="93" cy="96" r="4.5" fill="#78350F"/>
+                                <path d="M74 103C76 107 84 107 86 103" stroke="#78350F" stroke-width="3" stroke-linecap="round" fill="none"/>
+                            </svg>
+                        </div>
+
+                        <h3 class="text-2xl font-bold text-amber-700 text-center mt-2">Vanilla Milky</h3>
+                        <p class="text-amber-950/80 text-sm font-semibold text-center mt-2 leading-relaxed">
+                            Rasa susu vanila klasik yang wangi, manis lembut, dan disukai semua umur dari kecil!
+                        </p>
+                    </div>
+
+                    <button onclick="addToCart('vanila')" class="mt-6 w-full bg-amber-500 hover:bg-amber-400 active:scale-95 text-white font-fredoka font-semibold py-3 rounded-2xl transition flex items-center justify-center gap-2 shadow-md">
+                        <span>+ Tambah Vanila</span>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. SECTION KENAPA PILIH PUDING MIKAEL ==================== -->
+    <section id="kenapa" class="py-16 sm:py-24 bg-pinky-50 bg-polkadot">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16 space-y-3">
+                <span class="inline-block bg-white text-pinky-600 font-extrabold text-xs sm:text-sm px-4 py-1.5 rounded-full shadow-sm">
+                    💖 Spesial Untukmu
+                </span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-pink-950">
+                    Kenapa Harus <span class="text-pinky-500">Puding Mikael?</span>
+                </h2>
+                <p class="text-pink-950/75 font-semibold text-sm sm:text-base">
+                    Bukan cuma lucu dilihat, tapi kualitas bahannya juga dijaga supaya aman dikonsumsi anak-anak maupun remaja setiap hari!
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Keunggulan 1 -->
+                <div class="bg-white rounded-3xl p-6 text-center shadow-md border-2 border-pinky-100 hover:border-pinky-300 transition">
+                    <div class="w-16 h-16 mx-auto bg-pinky-100 rounded-2xl flex items-center justify-center text-3xl mb-4">
+                        🥛
+                    </div>
+                    <h3 class="text-xl font-bold text-pink-950 mb-2">100% Susu Segar</h3>
+                    <p class="text-sm text-pink-950/75 font-semibold leading-relaxed">
+                        Dibuat dari susu UHT segar berkualitas tinggi sehingga rasanya gurih, creamy, dan bernutrisi.
+                    </p>
+                </div>
+
+                <!-- Keunggulan 2 -->
+                <div class="bg-white rounded-3xl p-6 text-center shadow-md border-2 border-pinky-100 hover:border-pinky-300 transition">
+                    <div class="w-16 h-16 mx-auto bg-emerald-100 rounded-2xl flex items-center justify-center text-3xl mb-4">
+                        🌿
+                    </div>
+                    <h3 class="text-xl font-bold text-pink-950 mb-2">Tanpa Pengawet</h3>
+                    <p class="text-sm text-pink-950/75 font-semibold leading-relaxed">
+                        100% tanpa pemanis buatan dan pengawet berbahaya. Aman buat camilan adik di rumah!
+                    </p>
+                </div>
+
+                <!-- Keunggulan 3 -->
+                <div class="bg-white rounded-3xl p-6 text-center shadow-md border-2 border-pinky-100 hover:border-pinky-300 transition">
+                    <div class="w-16 h-16 mx-auto bg-amber-100 rounded-2xl flex items-center justify-center text-3xl mb-4">
+                        🍮
+                    </div>
+                    <h3 class="text-xl font-bold text-pink-950 mb-2">Kenyal & Lumer</h3>
+                    <p class="text-sm text-pink-950/75 font-semibold leading-relaxed">
+                        Takaran agar-agar dan jeli yang pas menghasilkan tekstur goyang-goyang lembut di lidah.
+                    </p>
+                </div>
+
+                <!-- Keunggulan 4 -->
+                <div class="bg-white rounded-3xl p-6 text-center shadow-md border-2 border-pinky-100 hover:border-pinky-300 transition">
+                    <div class="w-16 h-16 mx-auto bg-purple-100 rounded-2xl flex items-center justify-center text-3xl mb-4">
+                        🎒
+                    </div>
+                    <h3 class="text-xl font-bold text-pink-950 mb-2">Praktis & Higienis</h3>
+                    <p class="text-sm text-pink-950/75 font-semibold leading-relaxed">
+                        Dikemas dalam cup tertutup rapat lengkap dengan sendok mini. Tinggal hap di mana aja!
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. SECTION MIX & MATCH / SIMULASI PESANAN ==================== -->
+    <section id="pesan" class="py-16 sm:py-24 bg-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-br from-pinky-100 via-pinky-50 to-amber-50 border-4 border-pinky-300 rounded-[2.5rem] p-6 sm:p-10 lg:p-12 shadow-xl">
+                
+                <div class="text-center max-w-xl mx-auto mb-8 sm:mb-10">
+                    <span class="inline-block bg-pinky-500 text-white text-xs font-extrabold px-4 py-1 rounded-full uppercase tracking-wider mb-2">
+                        Kalkulator Jajan
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-pink-950">
+                        Mix & Match <span class="text-pinky-500">Pesananmu!</span>
+                    </h2>
+                    <p class="text-sm sm:text-base text-pink-950/80 font-semibold mt-2">
+                        Atur jumlah cup favoritmu di bawah ini, lalu kirim langsung ke WhatsApp Kak Mikael!
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    
+                    <!-- Daftar Kontrol Item (7 Kolom) -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <!-- Item Coklat -->
+                        <div class="bg-white p-4 rounded-2xl border-2 border-amber-200 flex items-center justify-between gap-3 shadow-sm">
+                            <div class="flex items-center gap-3">
+                                <span class="text-2xl sm:text-3xl bg-amber-100 w-12 h-12 rounded-xl flex items-center justify-center">🍫</span>
+                                <div>
+                                    <h4 class="font-bold text-amber-950 text-base sm:text-lg">Puding Coklat</h4>
+                                    <p class="text-xs sm:text-sm font-bold text-amber-700">Rp 8.000 / cup</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 sm:gap-3">
+                                <button onclick="updateQty('coklat', -1)" class="w-9 h-9 rounded-xl bg-pinky-100 hover:bg-pinky-200 text-pinky-700 font-extrabold text-lg transition">-</button>
+                                <span id="qty-coklat" class="w-7 text-center font-fredoka font-bold text-lg text-pink-950">0</span>
+                                <button onclick="updateQty('coklat', 1)" class="w-9 h-9 rounded-xl bg-pinky-500 hover:bg-pinky-400 text-white font-extrabold text-lg transition">+</button>
+                            </div>
+                        </div>
+
+                        <!-- Item Stroberi -->
+                        <div class="bg-white p-4 rounded-2xl border-2 border-pinky-200 flex items-center justify-between gap-3 shadow-sm">
+                            <div class="flex items-center gap-3">
+                                <span class="text-2xl sm:text-3xl bg-pinky-100 w-12 h-12 rounded-xl flex items-center justify-center">🍓</span>
+                                <div>
+                                    <h4 class="font-bold text-pinky-600 text-base sm:text-lg">Puding Stroberi</h4>
+                                    <p class="text-xs sm:text-sm font-bold text-pinky-500">Rp 8.000 / cup</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 sm:gap-3">
+                                <button onclick="updateQty('stroberi', -1)" class="w-9 h-9 rounded-xl bg-pinky-100 hover:bg-pinky-200 text-pinky-700 font-extrabold text-lg transition">-</button>
+                                <span id="qty-stroberi" class="w-7 text-center font-fredoka font-bold text-lg text-pink-950">0</span>
+                                <button onclick="updateQty('stroberi', 1)" class="w-9 h-9 rounded-xl bg-pinky-500 hover:bg-pinky-400 text-white font-extrabold text-lg transition">+</button>
+                            </div>
+                        </div>
+
+                        <!-- Item Matcha -->
+                        <div class="bg-white p-4 rounded-2xl border-2 border-emerald-200 flex items-center justify-between gap-3 shadow-sm">
+                            <div class="flex items-center gap-3">
+                                <span class="text-2xl sm:text-3xl bg-emerald-100 w-12 h-12 rounded-xl flex items-center justify-center">🍵</span>
+                                <div>
+                                    <h4 class="font-bold text-emerald-800 text-base sm:text-lg">Puding Matcha</h4>
+                                    <p class="text-xs sm:text-sm font-bold text-emerald-600">Rp 9.000 / cup</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 sm:gap-3">
+                                <button onclick="updateQty('matcha', -1)" class="w-9 h-9 rounded-xl bg-pinky-100 hover:bg-pinky-200 text-pinky-700 font-extrabold text-lg transition">-</button>
+                                <span id="qty-matcha" class="w-7 text-center font-fredoka font-bold text-lg text-pink-950">0</span>
+                                <button onclick="updateQty('matcha', 1)" class="w-9 h-9 rounded-xl bg-pinky-500 hover:bg-pinky-400 text-white font-extrabold text-lg transition">+</button>
+                            </div>
+                        </div>
+
+                        <!-- Item Vanila -->
+                        <div class="bg-white p-4 rounded-2xl border-2 border-orange-200 flex items-center justify-between gap-3 shadow-sm">
+                            <div class="flex items-center gap-3">
+                                <span class="text-2xl sm:text-3xl bg-amber-100 w-12 h-12 rounded-xl flex items-center justify-center">🍦</span>
+                                <div>
+                                    <h4 class="font-bold text-amber-700 text-base sm:text-lg">Puding Vanila</h4>
+                                    <p class="text-xs sm:text-sm font-bold text-amber-600">Rp 8.000 / cup</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 sm:gap-3">
+                                <button onclick="updateQty('vanila', -1)" class="w-9 h-9 rounded-xl bg-pinky-100 hover:bg-pinky-200 text-pinky-700 font-extrabold text-lg transition">-</button>
+                                <span id="qty-vanila" class="w-7 text-center font-fredoka font-bold text-lg text-pink-950">0</span>
+                                <button onclick="updateQty('vanila', 1)" class="w-9 h-9 rounded-xl bg-pinky-500 hover:bg-pinky-400 text-white font-extrabold text-lg transition">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ringkasan & Form Checkout (5 Kolom) -->
+                    <div class="lg:col-span-5 bg-white rounded-3xl p-6 border-2 border-pinky-200 shadow-md space-y-4">
+                        <div class="flex justify-between items-center border-b-2 border-dashed border-pinky-100 pb-3">
+                            <h3 class="font-fredoka text-xl font-bold text-pink-950">Ringkasan Cup</h3>
+                            <button onclick="resetCart()" class="text-xs font-bold text-pinky-500 hover:underline">Reset</button>
+                        </div>
+
+                        <!-- Daftar item terpilih -->
+                        <div id="cart-summary-list" class="text-sm font-semibold text-pink-950/75 min-h-[72px] space-y-1.5">
+                            <p class="italic text-pink-900/50">Belum ada puding yang dipilih nih. Yuk klik tombol (+) di samping!</p>
+                        </div>
+
+                        <!-- Total Harga -->
+                        <div class="bg-pinky-50 p-4 rounded-2xl flex justify-between items-center">
+                            <div>
+                                <span class="text-xs font-bold text-pink-900/70 block">Total (<span id="total-cups">0</span> Cup)</span>
+                                <span id="total-price" class="font-fredoka text-2xl font-bold text-pinky-600">Rp 0</span>
+                            </div>
+                            <span id="promo-badge" class="hidden bg-emerald-500 text-white text-xs font-extrabold px-2.5 py-1 rounded-lg">
+                                🎉 Gratis Sendok Lucu!
+                            </span>
+                        </div>
+
+                        <!-- Input Nama Pemesan -->
+                        <div>
+                            <label for="buyer-name" class="block text-xs font-extrabold text-pink-950 mb-1">Nama Kamu:</label>
+                            <input type="text" id="buyer-name" placeholder="Contoh: Naya / Kelas 8B" class="w-full px-4 py-2.5 rounded-xl border-2 border-pinky-200 focus:border-pinky-500 focus:outline-none text-sm font-semibold">
+                        </div>
+
+                        <!-- Tombol Kirim WA -->
+                        <button onclick="orderViaWhatsApp()" class="w-full btn-candy bg-emerald-500 hover:bg-emerald-400 text-white font-fredoka text-base sm:text-lg py-3.5 rounded-2xl flex items-center justify-center gap-2" style="box-shadow: 0 5px 0 #059669;">
+                            <span>💬 Pesan via WhatsApp</span>
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. SECTION KATA MEREKA (TESTIMONI) ==================== -->
+    <section id="testimoni" class="py-16 sm:py-24 bg-pinky-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+                <span class="inline-block bg-white text-pinky-600 font-extrabold text-xs sm:text-sm px-4 py-1.5 rounded-full shadow-sm">
+                    ⭐ Review Jujur
+                </span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-pink-950">
+                    Kata Teman-Teman <span class="text-pinky-500">Puding Mikael</span>
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Testimoni 1 -->
+                <div class="bg-white rounded-3xl p-6 border-2 border-pinky-100 shadow-md flex flex-col justify-between">
+                    <div>
+                        <div class="text-amber-400 text-lg mb-3">★★★★★</div>
+                        <p class="text-pink-950/85 font-semibold text-sm sm:text-base leading-relaxed">
+                            "Puding stroberi sama matchanya juara banget! Warnanya gemes buat difotoin di story IG, pas dimakan dingin-dingin langsung lumer."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 mt-6 pt-4 border-t border-pinky-100">
+                        <div class="w-11 h-11 rounded-full bg-pinky-200 flex items-center justify-center font-fredoka font-bold text-pinky-700">AL</div>
+                        <div>
+                            <h4 class="font-bold text-pink-950 text-sm">Alya Putri (15 thn)</h4>
+                            <p class="text-xs font-bold text-pinky-500">Siswi SMP & Pencinta Matcha</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimoni 2 -->
+                <div class="bg-white rounded-3xl p-6 border-2 border-pinky-100 shadow-md flex flex-col justify-between">
+                    <div>
+                        <div class="text-amber-400 text-lg mb-3">★★★★★</div>
+                        <p class="text-pink-950/85 font-semibold text-sm sm:text-base leading-relaxed">
+                            "Aku paling suka yang rasa Coklat! Kemarin dibawain Mama buat bekal sekolah, teman-teman sekelas pada ikutan minta karena enak banget."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 mt-6 pt-4 border-t border-pinky-100">
+                        <div class="w-11 h-11 rounded-full bg-amber-200 flex items-center justify-center font-fredoka font-bold text-amber-800">RF</div>
+                        <div>
+                            <h4 class="font-bold text-pink-950 text-sm">Rafa (10 thn)</h4>
+                            <p class="text-xs font-bold text-amber-700">Siswa SD Kelas 4</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimoni 3 -->
+                <div class="bg-white rounded-3xl p-6 border-2 border-pinky-100 shadow-md flex flex-col justify-between">
+                    <div>
+                        <div class="text-amber-400 text-lg mb-3">★★★★★</div>
+                        <p class="text-pink-950/85 font-semibold text-sm sm:text-base leading-relaxed">
+                            "Sebagai orang tua saya tenang kasih Puding Mikael ke anak-anak karena manisnya pas, nggak bikin batuk, dan susunya terasa banget."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 mt-6 pt-4 border-t border-pinky-100">
+                        <div class="w-11 h-11 rounded-full bg-emerald-200 flex items-center justify-center font-fredoka font-bold text-emerald-800">BD</div>
+                        <div>
+                            <h4 class="font-bold text-pink-950 text-sm">Bunda Dinda</h4>
+                            <p class="text-xs font-bold text-emerald-600">Ibu dari 2 Anak</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. SECTION FAQ ACCORDION & FOOTER ==================== -->
+    <section id="faq" class="py-16 sm:py-24 bg-white">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10 space-y-2">
+                <span class="inline-block bg-pinky-100 text-pinky-600 font-extrabold text-xs sm:text-sm px-4 py-1.5 rounded-full">
+                    ❓ Sering Ditanyakan
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-pink-950">
+                    Tanya Jawab <span class="text-pinky-500">Seputar Puding</span>
+                </h2>
+            </div>
+
+            <div class="space-y-4">
+                <!-- FAQ 1 -->
+                <div class="faq-item border-2 border-pinky-200 rounded-2xl overflow-hidden">
+                    <button class="faq-btn w-full px-6 py-4 text-left bg-pinky-50/60 hover:bg-pinky-100/70 flex justify-between items-center font-bold text-pink-950 text-base sm:text-lg transition">
+                        <span>❄️ Puding Mikael tahan berapa lama ya?</span>
+                        <span class="faq-icon text-pinky-500 font-fredoka text-2xl transition-transform duration-200">+</span>
+                    </button>
+                    <div class="faq-content hidden px-6 py-4 bg-white text-sm sm:text-base text-pink-950/80 font-semibold leading-relaxed border-t border-pinky-100">
+                        Karena dibuat tanpa bahan pengawet, Puding Mikael paling nikmat disantap dingin dan tahan hingga <strong>3–4 hari di dalam kulkas (chiller)</strong>. Di suhu ruang tahan sekitar 6–8 jam.
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="faq-item border-2 border-pinky-200 rounded-2xl overflow-hidden">
+                    <button class="faq-btn w-full px-6 py-4 text-left bg-pinky-50/60 hover:bg-pinky-100/70 flex justify-between items-center font-bold text-pink-950 text-base sm:text-lg transition">
+                        <span>🎉 Bisa pesan paket untuk acara ulang tahun atau acara kelas?</span>
+                        <span class="faq-icon text-pinky-500 font-fredoka text-2xl transition-transform duration-200">+</span>
+                    </button>
+                    <div class="faq-content hidden px-6 py-4 bg-white text-sm sm:text-base text-pink-950/80 font-semibold leading-relaxed border-t border-pinky-100">
+                        Bisa banget! Untuk pemesanan di atas 25 cup (acara ulang tahun, arisan, atau kegiatan sekolah), silakan hubungi kami H-1 agar bisa request stiker ucapan khusus.
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="faq-item border-2 border-pinky-200 rounded-2xl overflow-hidden">
+                    <button class="faq-btn w-full px-6 py-4 text-left bg-pinky-50/60 hover:bg-pinky-100/70 flex justify-between items-center font-bold text-pink-950 text-base sm:text-lg transition">
+                        <span>🛵 Bagaimana cara pengirimannya?</span>
+                        <span class="faq-icon text-pinky-500 font-fredoka text-2xl transition-transform duration-200">+</span>
+                    </button>
+                    <div class="faq-content hidden px-6 py-4 bg-white text-sm sm:text-base text-pink-950/80 font-semibold leading-relaxed border-t border-pinky-100">
+                        Pesanan dikirim menggunakan kurir instan atau bisa diambil langsung di dapur Puding Mikael agar kesegaran dan suhu dinginnya tetap terjaga!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER MANIS -->
+    <footer class="bg-pinky-500 text-white pt-12 pb-8 rounded-t-[2.5rem] sm:rounded-t-[3.5rem]">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6 pb-8 border-b border-pinky-400">
+                <div class="text-center md:text-left">
+                    <div class="font-fredoka text-2xl sm:text-3xl font-bold flex items-center justify-center md:justify-start gap-2">
+                        <span>🍮</span>
+                        <span>Puding Mikael</span>
+                    </div>
+                    <p class="text-pinky-100 text-sm font-semibold mt-1">
+                        Lembut, Kenyal & Bikin Happy Setiap Hari!
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-4 text-sm font-bold">
+                    <a href="#beranda" class="bg-pinky-600/60 hover:bg-pinky-600 px-4 py-2 rounded-full transition">Beranda</a>
+                    <a href="#varian" class="bg-pinky-600/60 hover:bg-pinky-600 px-4 py-2 rounded-full transition">Varian Rasa</a>
+                    <a href="#pesan" class="bg-pinky-600/60 hover:bg-pinky-600 px-4 py-2 rounded-full transition">Pesan Sekarang</a>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs sm:text-sm text-pinky-100 font-semibold">
+                <p>© 2026 Puding Mikael. Dibuat dengan penuh cinta & rasa manis.</p>
+                <p>📸 Instagram: @pudingmikael.id • 💬 WA: 0812-3456-7890</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- TOAST NOTIFIKASI INTERAKTIF -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 translate-y-24 opacity-0 pointer-events-none">
+        <div class="bg-pink-950 text-white px-5 py-3.5 rounded-2xl shadow-2xl border-2 border-pinky-400 flex items-center gap-3">
+            <span id="toast-icon" class="text-xl">🍓</span>
+            <p id="toast-message" class="text-sm font-bold">Puding ditambahkan ke keranjang!</p>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT INTERAKTIF ==================== -->
+    <script>
+        // 1. MENU HAMBURGER MOBILE
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const iconHamburger = document.getElementById('icon-hamburger');
+        const iconClose = document.getElementById('icon-close');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            iconHamburger.classList.toggle('hidden');
+            iconClose.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                iconHamburger.classList.remove('hidden');
+                iconClose.classList.add('hidden');
+            });
+        });
+
+        // 2. ANIMASI PUDING GOYANG SAAT DIKLIK / DISENTUH
+        const heroPudding = document.getElementById('hero-pudding');
+        const heroSpeech = document.getElementById('hero-pudding-speech');
+        const cuteQuotes = [
+            '"Boing~ Boing~ Aku siap nemenin harimu!"',
+            '"Hehe geli tau! Yuk cobain rasa Stroberi!"',
+            '"Lembut banget lho, langsung lumer di mulut~"',
+            '"Lagi bad mood? Suapin Puding Mikael aja!"',
+            '"Yummy! Jangan lupa ajak bestie jajan bareng!"'
+        ];
+
+        heroPudding.addEventListener('click', () => {
+            // Reset animasi agar bisa dipicu berulang kali
+            heroPudding.classList.remove('pudding-jiggle-active');
+            void heroPudding.offsetWidth; // trigger reflow
+            heroPudding.classList.add('pudding-jiggle-active');
+
+            // Ganti teks ucapan lucu secara acak
+            const randomQuote = cuteQuotes[Math.floor(Math.random() * cuteQuotes.length)];
+            heroSpeech.textContent = randomQuote;
+        });
+
+        // Juga aktifkan jiggle saat kartu varian puding diklik
+        document.querySelectorAll('.pudding-interactive').forEach(el => {
+            el.addEventListener('click', () => {
+                el.classList.remove('pudding-jiggle-active');
+                void el.offsetWidth;
+                el.classList.add('pudding-jiggle-active');
+            });
+        });
+
+        // 3. SISTEM KERANJANG & KALKULATOR MIX & MATCH
+        const products = {
+            coklat: { name: 'Puding Coklat', price: 8000, emoji: '🍫', qty: 0 },
+            stroberi: { name: 'Puding Stroberi', price: 8000, emoji: '🍓', qty: 0 },
+            matcha: { name: 'Puding Matcha', price: 9000, emoji: '🍵', qty: 0 },
+            vanila: { name: 'Puding Vanila', price: 8000, emoji: '🍦', qty: 0 }
+        };
+
+        function formatRupiah(angka) {
+            return 'Rp ' + angka.toLocaleString('id-ID');
+        }
+
+        function showToast(emoji, text) {
+            const toast = document.getElementById('toast-container');
+            document.getElementById('toast-icon').textContent = emoji;
+            document.getElementById('toast-message').textContent = text;
+
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(window.toastTimeout);
+            window.toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 2400);
+        }
+
+        function addToCart(key) {
+            products[key].qty += 1;
+            renderCart();
+            showToast(products[key].emoji, `${products[key].name} (+1) masuk keranjang!`);
+        }
+
+        function updateQty(key, delta) {
+            const newQty = products[key].qty + delta;
+            if (newQty >= 0) {
+                products[key].qty = newQty;
+                renderCart();
+            }
+        }
+
+        function resetCart() {
+            Object.keys(products).forEach(k => products[k].qty = 0);
+            renderCart();
+            showToast('🧹', 'Keranjang berhasil dikosongkan.');
+        }
+
+        function renderCart() {
+            let totalCups = 0;
+            let totalPrice = 0;
+            let summaryHTML = '';
+
+            Object.keys(products).forEach(key => {
+                const item = products[key];
+                document.getElementById(`qty-${key}`).textContent = item.qty;
+
+                if (item.qty > 0) {
+                    const subtotal = item.qty * item.price;
+                    totalCups += item.qty;
+                    totalPrice += subtotal;
+                    summaryHTML += `
+                        <div class="flex justify-between items-center">
+                            <span>${item.emoji} ${item.name} <strong class="text-pinky-600">x${item.qty}</strong></span>
+                            <span class="font-bold">${formatRupiah(subtotal)}</span>
+                        </div>
+                    `;
+                }
+            });
+
+            const summaryListEl = document.getElementById('cart-summary-list');
+            if (totalCups === 0) {
+                summaryListEl.innerHTML = '<p class="italic text-pink-900/50">Belum ada puding yang dipilih nih. Yuk klik tombol (+) di samping!</p>';
+            } else {
+                summaryListEl.innerHTML = summaryHTML;
+            }
+
+            document.getElementById('total-cups').textContent = totalCups;
+            document.getElementById('total-price').textContent = formatRupiah(totalPrice);
+            document.getElementById('nav-cart-badge').textContent = totalCups;
+
+            const promoBadge = document.getElementById('promo-badge');
+            if (totalCups >= 4) {
+                promoBadge.classList.remove('hidden');
+            } else {
+                promoBadge.classList.add('hidden');
+            }
+        }
+
+        function orderViaWhatsApp() {
+            let totalCups = 0;
+            let totalPrice = 0;
+            let orderLines = [];
+
+            Object.keys(products).forEach(key => {
+                const item = products[key];
+                if (item.qty > 0) {
+                    const subtotal = item.qty * item.price;
+                    totalCups += item.qty;
+                    totalPrice += subtotal;
+                    orderLines.push(`• ${item.emoji} ${item.name}: ${item.qty} cup (${formatRupiah(subtotal)})`);
+                }
+            });
+
+            if (totalCups === 0) {
+                showToast('🥺', 'Pilih minimal 1 cup Puding Mikael dulu ya!');
+                return;
+            }
+
+            const buyerName = document.getElementById('buyer-name').value.trim() || 'Teman Puding Mikael';
+            const message = 
+`Halo Kak Mikael! 🍮✨
+Saya mau pesan *Puding Mikael* nih:
+
+Nama: *${buyerName}*
+Detail Pesanan:
+${orderLines.join('\n')}
+
+Total: *${totalCups} Cup (${formatRupiah(totalPrice)})*
+Terima kasih! 💖`;
+
+            // Ganti nomor WA di bawah ini dengan nomor resmi Puding Mikael
+            const phoneNumber = '6281234567890';
+            const waUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+            window.open(waUrl, '_blank');
+        }
+
+        // 4. FAQ ACCORDION INTERAKTIF
+        const faqButtons = document.querySelectorAll('.faq-btn');
+        faqButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const content = btn.nextElementSibling;
+                const icon = btn.querySelector('.faq-icon');
+                const isOpen = !content.classList.contains('hidden');
+
+                // Tutup semua item FAQ lain agar rapi
+                document.querySelectorAll('.faq-content').forEach(el => el.classList.add('hidden'));
+                document.querySelectorAll('.faq-icon').forEach(ic => {
+                    ic.textContent = '+';
+                    ic.classList.remove('rotate-45');
+                });
+
+                if (!isOpen) {
+                    content.classList.remove('hidden');
+                    icon.textContent = '+';
+                    icon.classList.add('rotate-45');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
